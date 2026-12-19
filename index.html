@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive Living Room — Youssef Ahmed Albadry</title>
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f2eee5;color:#20352b}
+header{padding:14px 20px;background:#315c4b;color:white;font-weight:700}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#fff}
+button{border:0;border-radius:8px;padding:10px 14px;background:#315c4b;color:white;cursor:pointer}
+button.alt{background:#9b805f}#status{padding:10px 16px;background:#f5f2eb;margin:0}
+a-scene{height:76vh;width:100%}
+</style></head>
+<body>
+<header>ALBADRY DESIGN | Interactive Living Room</header>
+<div class="controls">
+<button onclick="setWall('#7c8968')">Alternative A — Olive</button>
+<button class="alt" onclick="setWall('#d9c8ad')">Alternative B — Warm Beige</button>
+<button onclick="moveChair()">Move Chair</button>
+<button onclick="resetRoom()">Reset</button>
+<button onclick="checkVR()">Check WebXR</button>
+</div>
+<p id="status">Design A selected. Use mouse/touch to look around; enter VR only on supported hardware and browser.</p>
+<a-scene embedded vr-mode-ui="enabled: true">
+<a-sky color="#e8e2d6"></a-sky>
+<a-plane rotation="-90 0 0" width="12" height="12" color="#b99b75"></a-plane>
+<a-box id="backwall" position="0 2 -4" width="10" height="4" depth=".15" color="#7c8968"></a-box>
+<a-box position="-5 2 -0.5" width=".15" height="4" depth="7" color="#e6ddce"></a-box>
+<a-box position="5 2 -0.5" width=".15" height="4" depth="7" color="#e6ddce"></a-box>
+<a-box position="0 4.1 -0.5" width="10" height=".15" depth="7" color="#f4f0e8"></a-box>
+<a-box position="0 1.05 -3.3" width="3.6" height="1.1" depth="1.1" color="#d9cdbb"></a-box>
+<a-box position="-1.2 1.55 -3.3" width="1.1" height=".35" depth="1.1" color="#d9cdbb"></a-box>
+<a-box position="1.2 1.55 -3.3" width="1.1" height=".35" depth="1.1" color="#d9cdbb"></a-box>
+<a-cylinder position="0 .48 -1.8" radius=".72" height=".12" color="#8c6746"></a-cylinder>
+<a-cylinder position="1.9 .55 -1.8" radius=".42" height="1.05" color="#73866a"></a-cylinder>
+<a-box id="chair" position="2 .55 -2.8" width=".9" height=".9" depth=".85" color="#78876c"></a-box>
+<a-box position="0 1.8 -3.85" width="2.5" height="1.3" depth=".06" color="#d6c6a8"></a-box>
+<a-entity position="0 1.6 3"><a-camera wasd-controls-enabled="true" look-controls="true"></a-camera></a-entity>
+</a-scene>
+<script>
+let moved=false;
+function setWall(c){document.querySelector('#backwall').setAttribute('color',c);document.querySelector('#status').textContent='Wall finish updated.'}
+function moveChair(){moved=!moved;document.querySelector('#chair').setAttribute('position',moved?'3 .55 -2.2':'2 .55 -2.8');document.querySelector('#status').textContent=moved?'Chair moved to the side position.':'Chair returned to its initial position.'}
+function resetRoom(){setWall('#7c8968');moved=true;moveChair();document.querySelector('#status').textContent='Room reset to Alternative A.'}
+async function checkVR(){const s=document.querySelector('#status');if(!navigator.xr){s.textContent='WebXR is not available in this browser.';return}try{const ok=await navigator.xr.isSessionSupported('immersive-vr');s.textContent=ok?'Immersive VR is reported as supported. Start only on compatible hardware.':'Immersive VR is not reported as supported on this device.'}catch(e){s.textContent='WebXR capability could not be checked.'}}
+</script></body></html>
